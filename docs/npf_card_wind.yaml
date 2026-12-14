@@ -74,7 +74,7 @@ series:
         color: midnightblue
     data_generator: |
       const data = entity.attributes.windpower_forecast || [];
-      return data.map((item) => [item.timestamp, item.value / 1000]);
+      return data.map((item) => [new Date(item.timestamp).getTime(), item.value / 1000]);
     show:
       in_legend: true
       legend_value: false
@@ -90,7 +90,7 @@ series:
     stroke_width: 0
     data_generator: |
       const data = entity.attributes.forecast || [];
-      return data.map((item) => [item.timestamp, item.value]);
+      return data.map((item) => [new Date(item.timestamp).getTime(), item.value]);
     show:
       in_legend: true
       legend_value: false
@@ -106,7 +106,7 @@ series:
     opacity: 0.16
     data_generator: |
       const data = entity.attributes.windpower_forecast || [];
-      return data.map((item) => [item.timestamp, item.value / 1000]);
+      return data.map((item) => [new Date(item.timestamp).getTime(), item.value / 1000]);
     show:
       in_chart: true
       in_header: false
